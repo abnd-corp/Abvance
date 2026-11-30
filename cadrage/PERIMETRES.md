@@ -146,9 +146,10 @@ Après le mot de passe, un code est envoyé par e-mail. Il n'est **pas** demand�
 - Plusieurs tableaux par projet, avec des vues générales et des vues liées à l'utilisateur connecté (EXG-043, EXG-062 à EXG-065).
 - Le client n'a qu'une liste de ses issues (EXG-047).
 - Les clients peuvent joindre des fichiers ; types et tailles à fixer, avec des contrôles stricts (EXG-049, EXG-066).
+- Le suivi interne passe par le forge git de l'équipe, quel qu'il soit : abvance n'en dépend pas.
 - abui : dépôt [abnd-corp/abui](https://github.com/abnd-corp/abui), encore vide (modèle de projet), branches `dev`, `staging`, `main`.
 
 **Questions ouvertes**
-1. **Où vivent les tickets internes ?** Tu as dit que l'équipe commente sur GitLab pour les tickets internes. La charte d'Abnd (R6) parle de GitHub et d'un kanban d'organisation. S'agit-il de GitHub ? Et alors, abvance ne gère-t-il **que les issues clientes** ? Dans ce cas, la nature « développement » disparaît d'abvance, et chaque issue cliente peut porter un lien vers l'issue GitHub qui la traite. Ou bien abvance garde aussi des tickets de développement ?
+1. **Tickets de développement dans abvance ?** L'équipe suit son travail interne sur son forge git (GitHub aujourd'hui ; GitLab si la solution est hébergée chez un client). abvance ne doit dépendre d'aucun forge en particulier. Ne gère-t-il alors **que les issues clientes**, chacune portant un lien libre vers l'issue du forge qui la traite ? Ou garde-t-il aussi des tickets de développement ? Cela change la nature « développement », la visibilité (§3) et les vues.
 2. **Fichiers.** Taille maximale et nombre par issue (à fixer).
 3. **abui.** Dépôt vide pour l'instant : on attend ses composants (boutons, champs, modales, tableaux) avant de les brancher. Comment sera-t-il publié (paquet npm sur GitHub Packages, dépôt git) ?
