@@ -158,6 +158,7 @@ Après le mot de passe, un code est envoyé par e-mail. Il n'est **pas** demand�
 - abvance affiche **toutes** les issues du forge d'un projet, à l'équipe seulement.
 - Un agent IA peut tout faire sur les tickets, sans validation humaine. Les actions d'administration restent exclues du MCP (EXG-080, à confirmer).
 
+- Fichiers : pas de limite stricte voulue, mais une limite configurable par défaut pour éviter les abus (10 Mo, 10 fichiers par issue, à ajuster).
+
 **Questions ouvertes**
-1. **Fichiers.** Taille maximale et nombre par issue (à fixer).
-2. **abui.** Dépôt vide pour l'instant : on attend ses composants (boutons, champs, modales, tableaux) avant de les brancher. Comment sera-t-il publié (paquet npm sur GitHub Packages, dépôt git) ?
+1. **abui.** Dépôt vide pour l'instant : on attend ses composants (boutons, champs, modales, tableaux) avant de les brancher. Comment sera-t-il publié (paquet npm sur GitHub Packages, dépôt git) ?
