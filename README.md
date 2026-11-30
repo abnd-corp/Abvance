@@ -3,11 +3,11 @@
 Outil web de gestion de tickets, sécurisé et en ligne, pensé pour faire travailler
 ensemble une équipe de développement et ses clients sur les mêmes projets.
 
-📄 **[Spécifications](docs/SPECIFICATIONS.md)** — document vivant, à lire avant toute
+📄 **[Spécifications](cadrage/SPECIFICATIONS.md)** — document vivant, à lire avant toute
 discussion technique.
 
-Cadrage : [besoins](docs/besoins/BESOINS.md) → [exigences](docs/exigences/EXIGENCES.md)
-→ [processus BPMN](docs/bpmn/README.md).
+Cadrage : [besoins](cadrage/besoins/BESOINS.md) → [exigences](cadrage/exigences/EXIGENCES.md)
+→ [processus BPMN](cadrage/bpmn/README.md).
 
 ## Démarrage
 
@@ -46,7 +46,7 @@ Un dossier = un service = un conteneur.
 
 ```
 front/     interface web — Vue 3 + Vite      → conteneur `front`
-docs/      spécifications
+cadrage/    besoins, exigences, processus BPMN, spécifications
 .perso/    espace de travail personnel, hors git
 ```
 

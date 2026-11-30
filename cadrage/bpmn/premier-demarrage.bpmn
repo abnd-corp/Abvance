@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_PremierDemarrage" targetNamespace="https://abvance/bpmn">
+  <bpmn:collaboration id="Collaboration_PremierDemarrage">
+    <bpmn:participant id="Participant_Demarrage" name="Premier démarrage" processRef="Process_PremierDemarrage" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_PremierDemarrage" name="Premier démarrage" isExecutable="false">
+    <bpmn:documentation>PERIMETRES.md §6.1. Exigences EXG-020 à EXG-022, EXG-040.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_Fondateur" name="Premier utilisateur (futur owner)">
+        <bpmn:flowNodeRef>Task_Saisir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Refuse</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Systeme" name="Système abvance">
+        <bpmn:flowNodeRef>Start_App</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Compter</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_Compte</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Ecran</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Creer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_Cree</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Connexion</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Connexion</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_App" name="L'application démarre" />
+    <bpmn:serviceTask id="Task_Compter" name="Compter les comptes équipe" />
+    <bpmn:exclusiveGateway id="Gw_Compte" name="Au moins un compte ?" />
+    <bpmn:serviceTask id="Task_Ecran" name="Afficher l'écran d'initialisation">
+      <bpmn:documentation>EXG-020. Aucune autre page n'est accessible.</bpmn:documentation>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_Saisir" name="Saisir l'organisation, son identité, son e-mail et son mot de passe" />
+    <bpmn:serviceTask id="Task_Creer" name="Créer l'organisation et le compte owner, si aucun compte n'existe (transaction)">
+      <bpmn:documentation>EXG-021. Deux demandes simultanées : une seule réussit. Écriture dans le journal d'audit.</bpmn:documentation>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gw_Cree" name="Créé ?" />
+    <bpmn:endEvent id="End_Refuse" name="Initialisation refusée" />
+    <bpmn:serviceTask id="Task_Connexion" name="Afficher la connexion">
+      <bpmn:documentation>EXG-022. Aucune session n'est ouverte automatiquement : l'utilisateur saisit ses identifiants.</bpmn:documentation>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_Connexion" name="L'utilisateur se connecte" />
+    <bpmn:sequenceFlow id="F_01" sourceRef="Start_App" targetRef="Task_Compter" />
+    <bpmn:sequenceFlow id="F_02" sourceRef="Task_Compter" targetRef="Gw_Compte" />
+    <bpmn:sequenceFlow id="F_03" name="Non" sourceRef="Gw_Compte" targetRef="Task_Ecran" />
+    <bpmn:sequenceFlow id="F_04" name="Oui" sourceRef="Gw_Compte" targetRef="Task_Connexion" />
+    <bpmn:sequenceFlow id="F_05" sourceRef="Task_Ecran" targetRef="Task_Saisir" />
+    <bpmn:sequenceFlow id="F_06" sourceRef="Task_Saisir" targetRef="Task_Creer" />
+    <bpmn:sequenceFlow id="F_07" sourceRef="Task_Creer" targetRef="Gw_Cree" />
+    <bpmn:sequenceFlow id="F_08" name="Oui" sourceRef="Gw_Cree" targetRef="Task_Connexion" />
+    <bpmn:sequenceFlow id="F_09" name="Non : un compte existe déjà" sourceRef="Gw_Cree" targetRef="End_Refuse" />
+    <bpmn:sequenceFlow id="F_10" sourceRef="Task_Connexion" targetRef="End_Connexion" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_PremierDemarrage">
+      <bpmndi:BPMNShape id="Shape_Participant" bpmnElement="Participant_Demarrage" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1500" height="320" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Fondateur" bpmnElement="Lane_Fondateur" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1470" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Systeme" bpmnElement="Lane_Systeme" isHorizontal="true">
+        <dc:Bounds x="190" y="240" width="1470" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_App" bpmnElement="Start_App">
+        <dc:Bounds x="230" y="302" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="208" y="342" width="80" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Compter" bpmnElement="Task_Compter">
+        <dc:Bounds x="310" y="280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gw_Compte" bpmnElement="Gw_Compte" isMarkerVisible="true">
+        <dc:Bounds x="450" y="295" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="440" y="252" width="70" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Ecran" bpmnElement="Task_Ecran">
+        <dc:Bounds x="550" y="280" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Saisir" bpmnElement="Task_Saisir">
+        <dc:Bounds x="720" y="110" width="140" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Creer" bpmnElement="Task_Creer">
+        <dc:Bounds x="900" y="270" width="160" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gw_Cree" bpmnElement="Gw_Cree" isMarkerVisible="true">
+        <dc:Bounds x="1100" y="295" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1160" y="332" width="50" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Refuse" bpmnElement="End_Refuse">
+        <dc:Bounds x="1107" y="180" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1150" y="187" width="100" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Connexion" bpmnElement="Task_Connexion">
+        <dc:Bounds x="1380" y="280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Connexion" bpmnElement="End_Connexion">
+        <dc:Bounds x="1520" y="302" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1495" y="342" width="86" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F_01" bpmnElement="F_01">
+        <di:waypoint x="266" y="320" /><di:waypoint x="310" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_02" bpmnElement="F_02">
+        <di:waypoint x="410" y="320" /><di:waypoint x="450" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_03" bpmnElement="F_03">
+        <di:waypoint x="500" y="320" /><di:waypoint x="550" y="320" />
+        <bpmndi:BPMNLabel><dc:Bounds x="512" y="302" width="24" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_04" bpmnElement="F_04">
+        <di:waypoint x="475" y="345" /><di:waypoint x="475" y="385" /><di:waypoint x="1430" y="385" /><di:waypoint x="1430" y="360" />
+        <bpmndi:BPMNLabel><dc:Bounds x="482" y="362" width="22" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_05" bpmnElement="F_05">
+        <di:waypoint x="670" y="320" /><di:waypoint x="700" y="320" /><di:waypoint x="700" y="160" /><di:waypoint x="720" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_06" bpmnElement="F_06">
+        <di:waypoint x="860" y="160" /><di:waypoint x="980" y="160" /><di:waypoint x="980" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_07" bpmnElement="F_07">
+        <di:waypoint x="1060" y="320" /><di:waypoint x="1100" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_08" bpmnElement="F_08">
+        <di:waypoint x="1150" y="320" /><di:waypoint x="1380" y="320" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1250" y="302" width="22" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_09" bpmnElement="F_09">
+        <di:waypoint x="1125" y="295" /><di:waypoint x="1125" y="216" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1020" y="250" width="100" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_10" bpmnElement="F_10">
+        <di:waypoint x="1480" y="320" /><di:waypoint x="1520" y="320" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

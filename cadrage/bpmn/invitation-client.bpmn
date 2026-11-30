@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_InvitationClient" targetNamespace="https://abvance/bpmn">
+  <bpmn:collaboration id="Collaboration_InvitationClient">
+    <bpmn:participant id="Participant_Invitation" name="Invitation d'un contact client" processRef="Process_InvitationClient" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_InvitationClient" name="Invitation d'un contact client" isExecutable="false">
+    <bpmn:documentation>PERIMETRES.md §6.3. Exigences EXG-024 à EXG-028. La création d'un compte salarié suit le même mécanisme (EXG-023). Révocation et renvoi (EXG-026) : un owner ou admin invalide le lien en cours à tout moment ; un renvoi émet un nouveau lien et invalide le précédent.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_Admin" name="Owner ou admin">
+        <bpmn:flowNodeRef>Start_Besoin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Saisir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Affecter</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Operationnel</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Contact" name="Contact client">
+        <bpmn:flowNodeRef>Task_Ouvrir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_MotDePasse</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Systeme" name="Système abvance">
+        <bpmn:flowNodeRef>Task_Lien</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Envoi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_Valide</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Refuse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CreerContact</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Besoin" name="Une entreprise doit accéder à l'app" />
+    <bpmn:userTask id="Task_Saisir" name="Saisir l'entreprise et les e-mails de ses contacts" />
+    <bpmn:serviceTask id="Task_Lien" name="Créer l'entreprise si besoin et un lien par e-mail">
+      <bpmn:documentation>EXG-024, EXG-025. Jeton aléatoire stocké haché, usage unique, expire au bout de 24 h.</bpmn:documentation>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="Task_Envoi" name="Envoyer les e-mails d'invitation" />
+    <bpmn:userTask id="Task_Ouvrir" name="Ouvrir le lien reçu" />
+    <bpmn:exclusiveGateway id="Gw_Valide" name="Lien valide ?">
+      <bpmn:documentation>Valide = existe, non utilisé, non expiré, non révoqué.</bpmn:documentation>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_Refuse" name="Refusé, message neutre" />
+    <bpmn:userTask id="Task_MotDePasse" name="Choisir son mot de passe" />
+    <bpmn:serviceTask id="Task_CreerContact" name="Créer le contact rattaché à l'entreprise et consommer le lien">
+      <bpmn:documentation>EXG-027. E-mail et entreprise imposés par l'invitation.</bpmn:documentation>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_Affecter" name="Affecter le contact à ses projets">
+      <bpmn:documentation>EXG-028. Uniquement des projets de son entreprise.</bpmn:documentation>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_Operationnel" name="Contact opérationnel" />
+    <bpmn:sequenceFlow id="F_01" sourceRef="Start_Besoin" targetRef="Task_Saisir" />
+    <bpmn:sequenceFlow id="F_02" sourceRef="Task_Saisir" targetRef="Task_Lien" />
+    <bpmn:sequenceFlow id="F_03" sourceRef="Task_Lien" targetRef="Task_Envoi" />
+    <bpmn:sequenceFlow id="F_04" sourceRef="Task_Envoi" targetRef="Task_Ouvrir" />
+    <bpmn:sequenceFlow id="F_05" sourceRef="Task_Ouvrir" targetRef="Gw_Valide" />
+    <bpmn:sequenceFlow id="F_06" name="Non" sourceRef="Gw_Valide" targetRef="End_Refuse" />
+    <bpmn:sequenceFlow id="F_07" name="Oui" sourceRef="Gw_Valide" targetRef="Task_MotDePasse" />
+    <bpmn:sequenceFlow id="F_08" sourceRef="Task_MotDePasse" targetRef="Task_CreerContact" />
+    <bpmn:sequenceFlow id="F_09" sourceRef="Task_CreerContact" targetRef="Task_Affecter" />
+    <bpmn:sequenceFlow id="F_10" sourceRef="Task_Affecter" targetRef="End_Operationnel" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_InvitationClient">
+      <bpmndi:BPMNShape id="Shape_Participant" bpmnElement="Participant_Invitation" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1700" height="480" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Admin" bpmnElement="Lane_Admin" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1670" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Contact" bpmnElement="Lane_Contact" isHorizontal="true">
+        <dc:Bounds x="190" y="240" width="1670" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Systeme" bpmnElement="Lane_Systeme" isHorizontal="true">
+        <dc:Bounds x="190" y="400" width="1670" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Besoin" bpmnElement="Start_Besoin">
+        <dc:Bounds x="230" y="142" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="205" y="185" width="86" height="40" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Saisir" bpmnElement="Task_Saisir">
+        <dc:Bounds x="310" y="120" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Lien" bpmnElement="Task_Lien">
+        <dc:Bounds x="500" y="440" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Envoi" bpmnElement="Task_Envoi">
+        <dc:Bounds x="690" y="440" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Ouvrir" bpmnElement="Task_Ouvrir">
+        <dc:Bounds x="860" y="280" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gw_Valide" bpmnElement="Gw_Valide" isMarkerVisible="true">
+        <dc:Bounds x="1020" y="455" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="965" y="432" width="70" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Refuse" bpmnElement="End_Refuse">
+        <dc:Bounds x="1027" y="520" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1070" y="520" width="100" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_MotDePasse" bpmnElement="Task_MotDePasse">
+        <dc:Bounds x="1130" y="280" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_CreerContact" bpmnElement="Task_CreerContact">
+        <dc:Bounds x="1290" y="430" width="140" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Affecter" bpmnElement="Task_Affecter">
+        <dc:Bounds x="1500" y="120" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Operationnel" bpmnElement="End_Operationnel">
+        <dc:Bounds x="1680" y="142" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1660" y="185" width="76" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F_01" bpmnElement="F_01">
+        <di:waypoint x="266" y="160" /><di:waypoint x="310" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_02" bpmnElement="F_02">
+        <di:waypoint x="450" y="160" /><di:waypoint x="570" y="160" /><di:waypoint x="570" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_03" bpmnElement="F_03">
+        <di:waypoint x="640" y="480" /><di:waypoint x="690" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_04" bpmnElement="F_04">
+        <di:waypoint x="810" y="480" /><di:waypoint x="840" y="480" /><di:waypoint x="840" y="320" /><di:waypoint x="860" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_05" bpmnElement="F_05">
+        <di:waypoint x="980" y="320" /><di:waypoint x="1045" y="320" /><di:waypoint x="1045" y="455" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_06" bpmnElement="F_06">
+        <di:waypoint x="1045" y="505" /><di:waypoint x="1045" y="520" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1000" y="500" width="24" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_07" bpmnElement="F_07">
+        <di:waypoint x="1070" y="480" /><di:waypoint x="1190" y="480" /><di:waypoint x="1190" y="360" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1085" y="462" width="22" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_08" bpmnElement="F_08">
+        <di:waypoint x="1250" y="320" /><di:waypoint x="1360" y="320" /><di:waypoint x="1360" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_09" bpmnElement="F_09">
+        <di:waypoint x="1430" y="480" /><di:waypoint x="1560" y="480" /><di:waypoint x="1560" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_10" bpmnElement="F_10">
+        <di:waypoint x="1620" y="160" /><di:waypoint x="1680" y="160" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

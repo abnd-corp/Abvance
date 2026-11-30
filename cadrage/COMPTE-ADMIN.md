@@ -1,5 +1,7 @@
 # Compte administrateur initial
 
+> **Mise à jour du 2026-11-30 — cette décision est révisée.** L'amorçage se fera par un **écran d'initialisation** dans l'interface, et non plus par un seed alimenté par des variables d'environnement. L'app est hébergée en intranet : le risque d'une prise de contrôle par un tiers pendant la fenêtre d'initialisation est accepté. La vérification en deux étapes passe du TOTP à un **code par e-mail**. Voir [PERIMETRES.md](PERIMETRES.md) §4.1 et les exigences EXG-020 à EXG-022 et EXG-029. Le reste de ce document est conservé pour mémoire ; les règles 1 à 3 et 5 restent à reprendre dans le nouveau flux.
+
 > Décision actée le 2026-09-01. Complète les [spécifications](SPECIFICATIONS.md) §3.2, §8.1 et §8.5.
 > **Statut : décidé, pas encore implémenté** — l'implémentation appartient au service `back`.
 

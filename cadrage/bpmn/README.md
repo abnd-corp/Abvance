@@ -5,6 +5,8 @@ Les processus métier d'abvance, en BPMN 2.0. Ils complètent les [spécificatio
 | Fichier | Processus | Spécifications |
 |---|---|---|
 | [cycle-de-vie-ticket.bpmn](cycle-de-vie-ticket.bpmn) | Du signalement à la fermeture d'un ticket | §5.3 |
+| [premier-demarrage.bpmn](premier-demarrage.bpmn) | Initialisation de l'app quand aucun compte n'existe | [PERIMETRES.md](../PERIMETRES.md) §6.1 |
+| [invitation-client.bpmn](invitation-client.bpmn) | Invitation d'un contact client (même mécanisme pour un salarié) | [PERIMETRES.md](../PERIMETRES.md) §6.3 |
 
 ## Ouvrir et modifier
 
