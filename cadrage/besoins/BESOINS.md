@@ -41,3 +41,6 @@ Périmètres détaillés : [PERIMETRES.md](../PERIMETRES.md).
 | BES-020 | Équipe | Automatiser des tâches et confier du travail à un agent IA sans partager de mot de passe. | validé |
 | BES-021 | Owner | Que les sessions soient sûres et qu'un accès volé ou perdu se coupe aussitôt. | validé |
 | BES-022 | Équipe | Créer l'issue de suivi sur le forge git (GitLab) depuis une issue cliente, sans quitter abvance ni recopier le texte. | validé |
+| BES-023 | Équipe | Voir et suivre, dans une présentation claire, le travail qui vit sur le forge git, sans ouvrir chaque outil. | validé |
+| BES-024 | Équipe | Confier à un agent IA la consultation et la création d'issues, avec les mêmes droits et la même traçabilité qu'une personne. | validé |
+| BES-025 | Collaborateur | Faire tout cela depuis une interface graphique, sans passer par un agent ni par la ligne de commande. | validé |

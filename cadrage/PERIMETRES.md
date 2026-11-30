@@ -151,6 +151,8 @@ Après le mot de passe, un code est envoyé par e-mail. Il n'est **pas** demand�
 - Le suivi interne passe par le forge git de l'équipe, quel qu'il soit : abvance n'en dépend pas.
 - abui : dépôt [abnd-corp/abui](https://github.com/abnd-corp/abui), encore vide (modèle de projet), branches `dev`, `staging`, `main`.
 
+- **abvance se place entre le forge et Abnd** : mise en forme et suivi. Il offre une interface graphique, une API et un serveur MCP pour les agents IA (EXG-078 à EXG-085).
+
 **Questions ouvertes**
 1. **Tickets de développement dans abvance ?** L'équipe suit son travail interne sur son forge git (GitHub aujourd'hui ; GitLab si la solution est hébergée chez un client). abvance ne doit dépendre d'aucun forge en particulier. Ne gère-t-il alors **que les issues clientes**, chacune portant un lien libre vers l'issue du forge qui la traite ? Ou garde-t-il aussi des tickets de développement ? Cela change la nature « développement », la visibilité (§3) et les vues.
 2. **Fichiers.** Taille maximale et nombre par issue (à fixer).

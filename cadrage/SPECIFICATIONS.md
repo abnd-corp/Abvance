@@ -10,6 +10,8 @@
 
 ## 1. Vision
 
+> **Positionnement précisé le 2026-11-30.** abvance se place **entre le forge git (GitLab) et Abnd** : le forge porte le travail, abvance le met en forme et en assure le suivi, pour l'équipe comme pour les clients. Trois accès au même service : une **interface graphique** pour les personnes, une **API** et un **serveur MCP** pour les agents IA. Voir [EXIGENCES.md](exigences/EXIGENCES.md), section « Serveur MCP et lecture du forge ».
+
 **abvance** est un outil web de gestion de tickets, sécurisé et hébergé en ligne, conçu pour faire travailler ensemble **une équipe de développement** et **ses clients** sur les mêmes projets, sans les mélanger.
 
 Les trois partis pris qui définissent le produit :
