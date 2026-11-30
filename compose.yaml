@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------------------
+# abvance — stack de développement local.
+# Un dossier = un service = un conteneur.
+#
+#   make up      démarre        make logs    suit les logs
+#   make down    arrête         make psql    session PostgreSQL
+# ---------------------------------------------------------------------------
+
+name: abvance
+
+services:
+  # --- Base de données -----------------------------------------------------
+  bdd:
+    build: ./bdd
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-abvance}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-abvance_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-abvance}
+      ABVANCE_ADMIN_EMAIL: ${ABVANCE_ADMIN_EMAIL:-admin@abvance.local}
+      ABVANCE_ADMIN_NOM: ${ABVANCE_ADMIN_NOM:-Administrateur}
+      ABVANCE_ADMIN_MOTDEPASSE: ${ABVANCE_ADMIN_MOTDEPASSE:?definir ABVANCE_ADMIN_MOTDEPASSE dans .env}
+    ports:
+      - '${BDD_PORT:-5432}:5432'
+    volumes:
+      # PostgreSQL 18 attend le montage sur /var/lib/postgresql, et range les
+      # données dans un sous-dossier par version majeure — c'est ce qui rend
+      # `pg_upgrade --link` possible. Monter /var/lib/postgresql/data comme
+      # avant fait échouer le démarrage.
+      - bdd_data:/var/lib/postgresql
+      # Les scripts SQL sont montés, pas copiés : les modifier ne demande
+      # aucune reconstruction d'image.
+      - ./bdd:/bdd:ro
+    restart: unless-stopped
+
+  # --- API -----------------------------------------------------------------
+  back:
+    build: ./back
+    environment:
+      NODE_ENV: development
+      API_HOST: 0.0.0.0
+      API_PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-abvance}:${POSTGRES_PASSWORD:-abvance_dev_only}@bdd:5432/${POSTGRES_DB:-abvance}
+      JWT_SECRET: ${JWT_SECRET:?definir JWT_SECRET dans .env}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      # Scrutation plutôt qu'inotify : le code est monté depuis l'hôte, et le
+      # nombre d'instances inotify y est limité (128 par défaut, vite atteint
+      # quand plusieurs projets tournent). Le polling ne dépend d'aucun
+      # réglage système.
+      CHOKIDAR_USEPOLLING: 'true'
+      CHOKIDAR_INTERVAL: '300'
+    ports:
+      - '${BACK_PORT:-3000}:3000'
+    volumes:
+      - ./back:/app
+      - /app/node_modules
+    depends_on:
+      bdd:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # --- Interface web -------------------------------------------------------
+  front:
+    build: ./front
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
+    ports:
+      - '${FRONT_PORT:-5173}:5173'
+    volumes:
+      # Le code est monté depuis l'hôte pour le rechargement à chaud…
+      - ./front:/app
+      # …mais les node_modules restent ceux installés dans l'image,
+      # sinon le montage les écraserait.
+      - /app/node_modules
+    depends_on:
+      - back
+    restart: unless-stopped
+
+volumes:
+  bdd_data:

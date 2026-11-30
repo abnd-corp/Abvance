@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Ouvre le front dans le navigateur intégré de VS Code (Simple Browser).
+      // L'ouverture se fait par l'input `ouvrirNavigateur` ci-dessous, résolu
+      // avant l'exécution : la commande shell elle-même ne sert à rien.
+      "label": "abvance : ouvrir le front",
+      "type": "shell",
+      "command": "echo ${input:ouvrirNavigateur}",
+      "presentation": { "reveal": "never", "close": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "abvance : démarrer",
+      "type": "shell",
+      "command": "make up",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "abvance : démarrer et ouvrir",
+      "dependsOrder": "sequence",
+      "dependsOn": ["abvance : démarrer", "abvance : ouvrir le front"],
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "abvance : logs",
+      "type": "shell",
+      "command": "make logs",
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "ouvrirNavigateur",
+      "type": "command",
+      "command": "simpleBrowser.show",
+      "args": "http://localhost:5173"
+    }
+  ]
+}
