@@ -67,6 +67,8 @@ Il n'y a donc plus de drapeau « visible client » à basculer : l'auteur décid
 | Clore ou annuler une issue `Nouveau` | — | — | — | ✅ les siennes | ✅ toutes |
 | Valider ou remettre `En cours` une issue `Terminé` | — | — | — | ✅ les siennes | ✅ toutes |
 | Rouvrir une issue `Fermé` | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Créer l'issue de suivi sur le forge depuis une issue | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Configurer le connecteur du forge d'un projet | ✅ | ❌ | ❌ | ❌ | ❌ |
 | Émettre un jeton d'accès | ✅ | ✅ | ✅ | ❌ | ❌ |
 
 Un contact commente uniquement ce qu'il voit : les issues de son entreprise. Principes inchangés ([SPECIFICATIONS.md](SPECIFICATIONS.md) §7) : contrôle côté serveur à chaque requête, refus par défaut, un jeton n'accorde jamais plus que son propriétaire.

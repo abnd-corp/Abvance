@@ -40,3 +40,4 @@ Périmètres détaillés : [PERIMETRES.md](../PERIMETRES.md).
 | BES-019 | Contact client, équipe | Joindre une capture ou un fichier à une issue pour mieux l'expliquer, sans exposer l'app. | validé |
 | BES-020 | Équipe | Automatiser des tâches et confier du travail à un agent IA sans partager de mot de passe. | validé |
 | BES-021 | Owner | Que les sessions soient sûres et qu'un accès volé ou perdu se coupe aussitôt. | validé |
+| BES-022 | Équipe | Créer l'issue de suivi sur le forge git (GitLab) depuis une issue cliente, sans quitter abvance ni recopier le texte. | validé |

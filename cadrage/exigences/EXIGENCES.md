@@ -125,3 +125,25 @@ Une **vue** = un tableau ou une liste, avec son filtre, son regroupement, son tr
 | EXG-064 | L'utilisateur crée, renomme, duplique, réordonne et supprime ses vues personnelles. Un `owner` ou un `lead` fait de même pour les vues générales du projet. | Une vue générale n'est modifiable que par un `owner` ou un `lead` du projet. Une vue personnelle n'est visible que de son propriétaire. | BES-018 | transverse | à valider |
 | EXG-065 | Les vues par défaut sont modifiables et se rétablissent. | « Rétablir » ramène une vue à sa définition d'origine sans toucher aux autres. | BES-018 | transverse | à valider |
 | EXG-066 | Les fichiers déposés sont contrôlés comme une entrée non fiable. | (1) Liste blanche de types, vérifiée sur le contenu réel et non sur l'extension ni sur le type annoncé. (2) Taille maximale et nombre par issue. (3) Analyse antivirus avant toute mise à disposition, le fichier restant en quarantaine tant qu'elle n'est pas terminée. (4) Nom d'origine jamais utilisé comme chemin : l'identifiant est généré. (5) Stockage hors du code applicatif, sans droit d'exécution. (6) Téléchargement forcé (`Content-Disposition: attachment`, type fixé) : jamais d'affichage en ligne de HTML ou de SVG. (7) Un dépôt refusé est journalisé. | BES-019 | transverse | validé |
+
+## Connecteur de forge git
+
+Abvance reste indépendant du forge : un connecteur par forge, GitLab en premier. Il sert à écrire et lire les issues de suivi interne depuis abvance.
+
+| ID | Exigence | Critère d'acceptation | Besoin | BPMN | Statut |
+|---|---|---|---|---|---|
+| EXG-070 | Un connecteur permet à abvance de créer, lire et modifier des issues sur le forge de l'équipe. Le premier connecteur est GitLab. | Le reste de l'app ne connaît que l'interface du connecteur : ajouter GitHub plus tard ne touche pas aux écrans ni aux règles métier. | BES-022 | à modéliser | validé |
+| EXG-071 | Le connecteur agit par un **compte de service dédié** sur le forge, muni d'un jeton autorisant lire, écrire et modifier. | Les actions apparaissent sur le forge sous ce compte. Révoquer le jeton coupe le connecteur sans toucher à aucun compte humain. | BES-022 | transverse | validé |
+| EXG-072 | Le jeton du forge est un secret : chiffré au repos, jamais en clair en base, dans les logs, dans les réponses de l'API ni dans le dépôt. Il se remplace sans redéploiement. | Aucune réponse de l'API ne renvoie le jeton, même à un `owner`. Un scanner de secrets ne trouve rien dans le dépôt. | BES-022 | transverse | validé |
+| EXG-073 | Un `owner`, un `lead` ou un `dev` d'un projet crée depuis une issue abvance l'issue correspondante sur le forge. Abvance garde le lien (adresse et identifiant) sur l'issue. | Un second clic ne crée pas de doublon : le lien existant est affiché. Un contact client ne voit pas le lien. | BES-022 | à modéliser | à valider |
+| EXG-074 | Chaque projet abvance désigne le forge, son adresse et le projet cible. Seul un `owner` configure cela. | Un projet sans configuration n'affiche pas l'action de création. | BES-022 | transverse | à valider |
+| EXG-075 | Ce qui part vers le forge est limité à : titre, description, référence abvance, lien vers l'issue. Les pièces jointes et l'identité du contact ne partent pas sans choix explicite. | Le contenu envoyé est affiché à l'utilisateur avant l'envoi. | BES-022 | à modéliser | à valider |
+| EXG-076 | Abvance lit l'état de l'issue du forge (ouverte, fermée) et l'affiche à l'équipe. Le sens de la synchronisation est à décider. | Voir questions ouvertes. | BES-022 | à modéliser | à valider |
+| EXG-077 | Chaque appel au forge est journalisé (qui, quoi, résultat). Une panne ou un refus du forge n'empêche jamais d'utiliser abvance. | Forge injoignable : l'issue abvance reste intacte, l'erreur est affichée et l'action peut être rejouée. | BES-022, BES-006 | transverse | validé |
+
+Questions ouvertes du connecteur :
+
+1. **Déclenchement.** L'issue GitLab se crée-t-elle par un bouton, ou automatiquement quand l'issue passe `Qualifié` ?
+2. **Sens.** Quand l'issue GitLab est fermée, abvance doit-il passer l'issue cliente à `Terminé` tout seul, ou seulement l'afficher ?
+3. **Commentaires.** Les commentaires de l'équipe sur GitLab remontent-ils dans abvance, ou chacun reste-t-il de son côté ?
+4. **Jeton.** GitLab propose des jetons personnels et des jetons de projet. Un jeton de projet ou de groupe limite les dégâts s'il fuit : lequel utiliser ?
