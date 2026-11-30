@@ -13,7 +13,7 @@
         <bpmn:flowNodeRef>Gw_Accepte</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_FermeValide</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_Equipe" name="Équipe (lead, dev)">
+      <bpmn:lane id="Lane_Equipe" name="Équipe (owners)">
         <bpmn:flowNodeRef>Start_Interne</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_CreerDev</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Trier</bpmn:flowNodeRef>

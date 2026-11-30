@@ -241,7 +241,7 @@ stateDiagram-v2
 
 Version détaillée avec les acteurs : [cycle-de-vie-ticket.bpmn](bpmn/cycle-de-vie-ticket.bpmn). Besoins et exigences associés : [BESOINS.md](besoins/BESOINS.md), [EXIGENCES.md](exigences/EXIGENCES.md).
 
-**[À DÉCIDER]** Ce cycle est-il imposé par l'outil, ou bien entièrement défini par les colonnes que l'équipe crée ? Proposition : les colonnes sont libres, mais chacune se rattache à un type (`ouverte` / `en_cours` / `terminée`) pour que les statistiques et les filtres restent calculables.
+**[DÉCIDÉ le 2026-11-30 : cycle fixe, voir [PERIMETRES.md](PERIMETRES.md) §7.]** Question d'origine : ce cycle est-il imposé par l'outil, ou bien entièrement défini par les colonnes que l'équipe crée ? Proposition : les colonnes sont libres, mais chacune se rattache à un type (`ouverte` / `en_cours` / `terminée`) pour que les statistiques et les filtres restent calculables.
 
 ---
 

@@ -15,7 +15,7 @@ Processus : [cycle-de-vie-ticket.bpmn](../bpmn/cycle-de-vie-ticket.bpmn).
 | BES-003 | Équipe | Faire avancer le travail avec une étape de relecture avant qu'il soit déclaré terminé. | à valider |
 | BES-004 | Contact client | Confirmer que la correction répond bien à sa demande avant que le ticket soit clos. | à valider |
 | BES-005 | Client, organisation | Être certain qu'un client ne voit jamais ce qui concerne un autre client ni le travail interne. | validé |
-| BES-006 | Admin, équipe | Savoir qui a fait quoi sur un ticket, et quand, pour les litiges et les audits. | validé |
+| BES-006 | Owner | Savoir qui a fait quoi sur un ticket, et quand, pour les litiges et les audits. | validé |
 
 ## Comptes, accès et cohérence visuelle
 
@@ -23,11 +23,11 @@ Périmètres détaillés : [PERIMETRES.md](../PERIMETRES.md).
 
 | ID | Acteur | Besoin | Statut |
 |---|---|---|---|
-| BES-010 | Admin | Initialiser l'app au premier démarrage depuis l'interface, sans manipulation technique, puis la paramétrer avec un compte actif. | validé |
-| BES-011 | Admin | Créer les comptes des salariés d'Abnd et fixer leur rôle et leurs projets. | validé |
-| BES-012 | Admin | Donner accès à plusieurs contacts d'une entreprise cliente de façon sûre, sans leur communiquer de mot de passe. | validé |
+| BES-010 | Owner | Initialiser l'app au premier démarrage depuis l'interface, sans manipulation technique, puis la paramétrer avec un compte actif. | validé |
+| BES-011 | Owner | Créer les comptes des salariés d'Abnd et fixer leur rôle. | validé |
+| BES-012 | Owner | Donner accès à plusieurs contacts d'une entreprise cliente de façon sûre, sans leur communiquer de mot de passe. | validé |
 | BES-013 | Contact client | S'inscrire simplement à partir de l'e-mail reçu. | validé |
 | BES-014 | Abnd | Protéger tous les comptes par une seconde vérification. | validé |
 | BES-015 | Entreprise cliente | Que ses contacts n'aient pas tous les mêmes droits, et gérer ses propres contacts. | à valider |
-| BES-016 | Admin | Couper l'accès d'un salarié ou d'une entreprise sans perdre l'historique. | validé |
+| BES-016 | Owner | Couper l'accès d'un salarié ou d'une entreprise sans perdre l'historique. | validé |
 | BES-017 | Équipe | Une interface visuellement cohérente entre les services d'Abnd (bibliothèque abui). | validé |

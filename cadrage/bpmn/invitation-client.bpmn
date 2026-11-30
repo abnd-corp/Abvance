@@ -6,7 +6,7 @@
   <bpmn:process id="Process_InvitationClient" name="Invitation d'un contact client" isExecutable="false">
     <bpmn:documentation>PERIMETRES.md §6.3. Exigences EXG-024 à EXG-028. La création d'un compte salarié suit le même mécanisme (EXG-023). Révocation et renvoi (EXG-026) : un owner ou admin invalide le lien en cours à tout moment ; un renvoi émet un nouveau lien et invalide le précédent.</bpmn:documentation>
     <bpmn:laneSet id="LaneSet_1">
-      <bpmn:lane id="Lane_Admin" name="Owner ou admin">
+      <bpmn:lane id="Lane_Admin" name="Owner">
         <bpmn:flowNodeRef>Start_Besoin</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Saisir</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Affecter</bpmn:flowNodeRef>
