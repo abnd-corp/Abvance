@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    // Support Vue 3 : coloration, complétion, types dans les fichiers .vue.
+    "Vue.volar",
+    // Édition des Dockerfile et du compose.
+    "ms-azuretools.vscode-docker"
+  ]
+}

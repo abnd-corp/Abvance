@@ -10,6 +10,8 @@
 
 ## 1. Vision
 
+> **Positionnement précisé le 2026-11-30.** abvance se place **entre le forge git (GitLab) et Abnd** : le forge porte le travail, abvance le met en forme et en assure le suivi, pour l'équipe comme pour les clients. Trois accès au même service : une **interface graphique** pour les personnes, une **API** et un **serveur MCP** pour les agents IA. Voir [EXIGENCES.md](exigences/EXIGENCES.md), section « Serveur MCP et lecture du forge ».
+
 **abvance** est un outil web de gestion de tickets, sécurisé et hébergé en ligne, conçu pour faire travailler ensemble **une équipe de développement** et **ses clients** sur les mêmes projets, sans les mélanger.
 
 Les trois partis pris qui définissent le produit :
@@ -202,6 +204,8 @@ erDiagram
 
 ### 5.1 Les deux natures
 
+> **Révisé le 2026-11-30.** Seule la nature *maintenance* vit dans abvance. Le travail de *développement* vit sur le forge git, qu'abvance affiche mais ne duplique pas. Voir [PERIMETRES.md](PERIMETRES.md) §3.
+
 | | Développement | Maintenance |
 |---|---|---|
 | **Créé par** | L'équipe | Le client (ou l'équipe pour son compte) |
@@ -212,6 +216,8 @@ erDiagram
 Les deux natures vivent dans le **même projet** et les **mêmes tableaux** : un dev voit son travail de construction et ses demandes de maintenance au même endroit, avec un filtre pour séparer si besoin.
 
 ### 5.2 Règle de cloisonnement
+
+> **Révisé le 2026-11-30.** La visibilité n'est plus un drapeau modifiable : elle découle de l'auteur du ticket (contact client → visible de son entreprise et de l'équipe ; équipe → interne). Voir [PERIMETRES.md](PERIMETRES.md) §3. Il n'y a plus de commentaire interne. Le reste de cette section reste valable.
 
 > Un compte client ne voit un ticket **que si** `visible_client = true` **et** que le ticket appartient à un projet de *son* client.
 
@@ -237,7 +243,9 @@ stateDiagram-v2
     Refuse --> [*]
 ```
 
-**[À DÉCIDER]** Ce cycle est-il imposé par l'outil, ou bien entièrement défini par les colonnes que l'équipe crée ? Proposition : les colonnes sont libres, mais chacune se rattache à un type (`ouverte` / `en_cours` / `terminée`) pour que les statistiques et les filtres restent calculables.
+Version détaillée avec les acteurs : [cycle-de-vie-ticket.bpmn](bpmn/cycle-de-vie-ticket.bpmn). Besoins et exigences associés : [BESOINS.md](besoins/BESOINS.md), [EXIGENCES.md](exigences/EXIGENCES.md).
+
+**[DÉCIDÉ le 2026-11-30 : cycle fixe, voir [PERIMETRES.md](PERIMETRES.md) §7.]** Question d'origine : ce cycle est-il imposé par l'outil, ou bien entièrement défini par les colonnes que l'équipe crée ? Proposition : les colonnes sont libres, mais chacune se rattache à un type (`ouverte` / `en_cours` / `terminée`) pour que les statistiques et les filtres restent calculables.
 
 ---
 
@@ -252,7 +260,7 @@ Trois représentations des **mêmes** tickets, avec les **mêmes** filtres. Chan
 - **Cartes** : déplaçables entre colonnes (change le statut) et dans une colonne (change la priorité d'ordre).
 - Une carte affiche : référence, titre, assignés, étiquettes, priorité, et un marqueur si elle a des enfants.
 
-**[À DÉCIDER]** « Créer des onglets pour le Kanban pour pouvoir les déplacer » a été lu comme *plusieurs tableaux par projet, chaque tableau ayant ses colonnes déplaçables*. À confirmer : voulait-on plutôt de simples onglets de filtres sur un tableau unique ?
+**[DÉCIDÉ le 2026-11-30 : plusieurs tableaux par projet, voir EXG-043 et EXG-062 à EXG-065.]** Question d'origine : « Créer des onglets pour le Kanban pour pouvoir les déplacer » a été lu comme *plusieurs tableaux par projet, chaque tableau ayant ses colonnes déplaçables*. À confirmer : voulait-on plutôt de simples onglets de filtres sur un tableau unique ?
 
 ### 6.2 Liste
 

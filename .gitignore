@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------------------
+# Espace de travail personnel — jamais versionné.
+# Notes IA, audits, brouillons. Voir .perso/README.md
+# ---------------------------------------------------------------------------
+.perso/
+
+# Dépendances
+node_modules/
+
+# Build
+dist/
+*.tsbuildinfo
+
+# Environnement — seuls les .example sont versionnés
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Éditeurs — les réglages partagés de l'équipe restent versionnés
+.vscode/*
+!.vscode/tasks.json
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
