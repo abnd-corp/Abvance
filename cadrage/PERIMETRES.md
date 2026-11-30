@@ -60,7 +60,7 @@ Il n'y a donc plus de drapeau « visible client » à basculer : l'auteur décid
 | Créer un ticket de développement | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Déplacer un ticket dans le workflow | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Commenter un ticket interne | ✅ | ✅ | ✅ | ❌ | ❌ |
-| Commenter une issue (c'est répondre au client) | ✅ | ✅ | ❓ | ✅ | ✅ |
+| Commenter une issue (c'est répondre au client) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Créer une issue | ❌ | ❌ | ❌ | ✅ | ✅ |
 | Voir les issues de son entreprise | — | — | — | ✅ | ✅ |
 | Modifier une issue envoyée | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -140,7 +140,15 @@ Après le mot de passe, un code est envoyé par e-mail. Il n'est **pas** demand�
 - Le cycle du ticket est **fixe** : `Nouveau`, `Qualifié`, `En cours`, `En revue`, `Terminé`, `Fermé`, plus `Refusé` et `Annulé`.
 - L'envoi des e-mails passe par un serveur SMTP déjà disponible, configuré par variables d'environnement.
 
+**Décidé ensuite**
+- Un `dev` peut commenter une issue cliente : pour dire qu'elle est traitée, prise en compte pour une prochaine mise à jour, ou qu'un problème de maintenance est à régler tout de suite.
+- Appareil reconnu : 7 jours.
+- Plusieurs tableaux par projet, avec des vues générales et des vues liées à l'utilisateur connecté (EXG-043, EXG-062 à EXG-065).
+- Le client n'a qu'une liste de ses issues (EXG-047).
+- Les clients peuvent joindre des fichiers ; types et tailles à fixer, avec des contrôles stricts (EXG-049, EXG-066).
+- abui : dépôt [abnd-corp/abui](https://github.com/abnd-corp/abui), encore vide (modèle de projet), branches `dev`, `staging`, `main`.
+
 **Questions ouvertes**
-1. **Un `dev` peut-il commenter une issue ?** Sans commentaire interne, commenter une issue revient à écrire au client, sous son nom. Tu avais réservé la réponse au client à l'`owner` et au `lead`.
-2. **Appareil reconnu** (§6.4) : voir l'explication ci-dessous.
-3. **abui.** Nom du dépôt et mode d'intégration dans le front.
+1. **Où vivent les tickets internes ?** Tu as dit que l'équipe commente sur GitLab pour les tickets internes. La charte d'Abnd (R6) parle de GitHub et d'un kanban d'organisation. S'agit-il de GitHub ? Et alors, abvance ne gère-t-il **que les issues clientes** ? Dans ce cas, la nature « développement » disparaît d'abvance, et chaque issue cliente peut porter un lien vers l'issue GitHub qui la traite. Ou bien abvance garde aussi des tickets de développement ?
+2. **Fichiers.** Taille maximale et nombre par issue (à fixer).
+3. **abui.** Dépôt vide pour l'instant : on attend ses composants (boutons, champs, modales, tableaux) avant de les brancher. Comment sera-t-il publié (paquet npm sur GitHub Packages, dépôt git) ?

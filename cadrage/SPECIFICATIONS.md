@@ -256,7 +256,7 @@ Trois représentations des **mêmes** tickets, avec les **mêmes** filtres. Chan
 - **Cartes** : déplaçables entre colonnes (change le statut) et dans une colonne (change la priorité d'ordre).
 - Une carte affiche : référence, titre, assignés, étiquettes, priorité, et un marqueur si elle a des enfants.
 
-**[À DÉCIDER]** « Créer des onglets pour le Kanban pour pouvoir les déplacer » a été lu comme *plusieurs tableaux par projet, chaque tableau ayant ses colonnes déplaçables*. À confirmer : voulait-on plutôt de simples onglets de filtres sur un tableau unique ?
+**[DÉCIDÉ le 2026-11-30 : plusieurs tableaux par projet, voir EXG-043 et EXG-062 à EXG-065.]** Question d'origine : « Créer des onglets pour le Kanban pour pouvoir les déplacer » a été lu comme *plusieurs tableaux par projet, chaque tableau ayant ses colonnes déplaçables*. À confirmer : voulait-on plutôt de simples onglets de filtres sur un tableau unique ?
 
 ### 6.2 Liste
 

@@ -37,6 +37,6 @@ Périmètres détaillés : [PERIMETRES.md](../PERIMETRES.md).
 | ID | Acteur | Besoin | Statut |
 |---|---|---|---|
 | BES-018 | Équipe | Regarder le même travail sous trois angles : colonnes d'avancement, liste de travail, structure arborescente. | validé |
-| BES-019 | Contact client, équipe | Joindre une capture ou un fichier à une issue pour mieux l'expliquer. | à valider |
+| BES-019 | Contact client, équipe | Joindre une capture ou un fichier à une issue pour mieux l'expliquer, sans exposer l'app. | validé |
 | BES-020 | Équipe | Automatiser des tâches et confier du travail à un agent IA sans partager de mot de passe. | validé |
 | BES-021 | Owner | Que les sessions soient sûres et qu'un accès volé ou perdu se coupe aussitôt. | validé |

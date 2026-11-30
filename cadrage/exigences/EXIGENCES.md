@@ -80,13 +80,13 @@ Spécifications §6, §8.4. Les vues sont réservées à l'équipe, sauf EXG-047
 |---|---|---|---|---|---|
 | EXG-041 | Kanban, liste et nœuds affichent les mêmes tickets avec les mêmes filtres. | Changer de vue ne change pas l'ensemble des tickets affichés. | BES-018 | transverse | validé |
 | EXG-042 | Dans le Kanban, les colonnes sont les statuts du cycle fixe. Déplacer une carte change son statut. | Une transition interdite (EXG-014) ramène la carte à sa place avec un message. Réordonner dans une colonne change l'ordre, pas le statut. | BES-018 | `cycle-de-vie-ticket.bpmn` | validé |
-| EXG-043 | Un projet peut avoir plusieurs tableaux (onglets), réordonnables par glisser-déposer. | L'ordre des onglets est conservé. Chaque tableau garde son filtre par défaut. | BES-018 | transverse | à valider |
+| EXG-043 | Un projet peut avoir plusieurs tableaux (onglets), réordonnables par glisser-déposer, pas un tableau unique à filtrer. | L'ordre des onglets est conservé. Chaque tableau a ses propres réglages. | BES-018 | transverse | validé |
 | EXG-044 | La liste est triable et groupable (statut, assigné, étiquette, jalon, nature), avec édition en ligne et actions de masse. | Une action de masse applique les mêmes contrôles de droits et de transitions que l'action unitaire, et chaque ticket modifié est journalisé. | BES-018 | transverse | validé |
 | EXG-045 | Les nœuds montrent la hiérarchie parent/enfant et les liens typés (`bloque`, `dépend_de`, `lié_à`, `duplique`). | Un ticket a un seul parent. Un reparentage qui créerait un cycle est refusé. | BES-018 | transverse | validé |
 | EXG-046 | Les filtres se combinent, se partagent par URL et s'enregistrent sous un nom. | Un filtre ne montre jamais un ticket que les droits interdisent. | BES-018 | transverse | validé |
-| EXG-047 | Le contact client dispose d'une vue en liste de ses issues, sans Kanban ni nœuds. | Il filtre par statut, auteur et texte. Il ne voit aucun ticket interne. | BES-001 | transverse | à valider |
+| EXG-047 | Le contact client dispose d'une vue en liste de ses issues, sans Kanban ni nœuds. | Il filtre par statut, auteur et texte. Il ne voit aucun ticket interne. | BES-001 | transverse | validé |
 | EXG-048 | Tout commentaire est visible de toutes les personnes qui voient le ticket. Il n'existe pas de commentaire interne. | Aucun champ « interne » sur un commentaire. Un contact ne peut commenter qu'une issue de son entreprise. | BES-005 | transverse | validé |
-| EXG-049 | Une pièce jointe hérite de la visibilité de son ticket, est servie par URL signée à durée courte, et est analysée avant d'être disponible. | Lien expiré refusé. Fichier infecté bloqué. Types et taille maximale à fixer. | BES-019 | transverse | à valider |
+| EXG-049 | Les clients et l'équipe peuvent joindre des fichiers à une issue. Une pièce jointe hérite de la visibilité de son ticket et est servie par URL signée à durée courte. | Lien expiré refusé. Contrôles de dépôt : voir EXG-066. Taille maximale et nombre de fichiers à fixer. | BES-019 | transverse | à valider |
 
 ## Sécurité et sessions
 
@@ -113,3 +113,15 @@ Spécifications §9, §10.
 | EXG-059 | Un jeton d'accès est affiché une seule fois, stocké haché, porte des scopes, expire (maximum 1 an) et se révoque aussitôt. | Une fuite de la base ne livre aucun jeton utilisable. La date de dernière utilisation est visible. | BES-020 | transverse | validé |
 | EXG-060 | Les droits d'un jeton sont réévalués à chaque appel et ne dépassent jamais ceux de son propriétaire. | Un compte archivé ou rétrogradé voit ses jetons perdre leurs droits immédiatement. | BES-020, BES-005 | transverse | validé |
 | EXG-061 | Un agent IA dispose de son propre compte de service, créé par un `owner`, avec des scopes réduits. | Les actions de l'agent apparaissent au journal sous son identité. Le révoquer n'affecte aucune personne. | BES-020 | transverse | à valider |
+
+## Vues personnalisables
+
+Une **vue** = un tableau ou une liste, avec son filtre, son regroupement, son tri et son type d'affichage (colonnes, liste, nœuds). On navigue de vue en vue au lieu de refaire des filtres à la main. Spécifications §6.
+
+| ID | Exigence | Critère d'acceptation | Besoin | BPMN | Statut |
+|---|---|---|---|---|---|
+| EXG-062 | Chaque projet est livré avec des vues par défaut. **Générales** (tous les membres) : par exemple « Toutes les issues », « À traiter » (`Nouveau`), « En cours », « Terminées à valider ». **Personnelles** (liées à l'utilisateur connecté) : par exemple « Mes tickets », « Créés par moi », « Modifiés récemment ». | Un nouveau projet affiche ces vues sans aucune configuration. Une vue personnelle montre des résultats différents selon l'utilisateur. | BES-018 | transverse | à valider |
+| EXG-063 | Une vue enregistre un filtre, un regroupement, un tri et un type d'affichage. Un filtre peut aussi être ajusté sur la vue sans l'enregistrer. | Fermer la vue ou changer de page abandonne l'ajustement non enregistré. « Enregistrer » le conserve. | BES-018 | transverse | à valider |
+| EXG-064 | L'utilisateur crée, renomme, duplique, réordonne et supprime ses vues personnelles. Un `owner` ou un `lead` fait de même pour les vues générales du projet. | Une vue générale n'est modifiable que par un `owner` ou un `lead` du projet. Une vue personnelle n'est visible que de son propriétaire. | BES-018 | transverse | à valider |
+| EXG-065 | Les vues par défaut sont modifiables et se rétablissent. | « Rétablir » ramène une vue à sa définition d'origine sans toucher aux autres. | BES-018 | transverse | à valider |
+| EXG-066 | Les fichiers déposés sont contrôlés comme une entrée non fiable. | (1) Liste blanche de types, vérifiée sur le contenu réel et non sur l'extension ni sur le type annoncé. (2) Taille maximale et nombre par issue. (3) Analyse antivirus avant toute mise à disposition, le fichier restant en quarantaine tant qu'elle n'est pas terminée. (4) Nom d'origine jamais utilisé comme chemin : l'identifiant est généré. (5) Stockage hors du code applicatif, sans droit d'exécution. (6) Téléchargement forcé (`Content-Disposition: attachment`, type fixé) : jamais d'affichage en ligne de HTML ou de SVG. (7) Un dépôt refusé est journalisé. | BES-019 | transverse | validé |
