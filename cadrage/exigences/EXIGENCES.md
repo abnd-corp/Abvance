@@ -15,11 +15,11 @@ Processus : [cycle-de-vie-ticket.bpmn](../bpmn/cycle-de-vie-ticket.bpmn). Spéci
 | EXG-003 | Chaque ticket reçoit à sa création une référence humaine unique dans son projet. | Format `CLE-n`, séquence propre au projet, jamais réutilisée, même après suppression ou refus. | BES-001 | `Task_Reference` | validé |
 | EXG-004 | Un ticket `Nouveau` est soit qualifié, soit refusé. Le refus exige un motif. | Un refus sans motif est rejeté. Le motif est enregistré et visible du client si le ticket l'est. | BES-002 | `Task_Trier`, `Task_Refuser` | validé |
 | EXG-005 | La qualification impose une priorité et au moins un assigné. | Passer à `Qualifié` sans priorité ou sans assigné est rejeté. | BES-002 | `Task_Qualifier` | à valider |
-| EXG-006 | Seul un `owner` fait avancer un ticket. | Un contact client qui tente une transition de travail reçoit un refus. Les sous-rôles viendront plus tard. | BES-003 | `Task_Realiser` | validé |
+| EXG-006 | Seuls un `owner`, un `lead` ou un `dev` du projet font avancer un ticket. | Un contact client qui tente une transition de travail reçoit un refus. | BES-003 | `Task_Realiser` | validé |
 | EXG-007 | Une relecture refusée renvoie le ticket `En cours` avec un commentaire obligatoire. | Le retour sans commentaire est rejeté. Le commentaire est interne par défaut. | BES-003 | `Gw_Revue` | à valider |
 | EXG-008 | Quand une issue passe `Terminé`, son auteur est notifié. | Une notification est émise une fois par passage à `Terminé`. Aucune pour un ticket interne. | BES-001, BES-004 | `Task_Notifier` | à valider |
 | EXG-009 | Sur une issue `Terminé`, le client la valide ou la remet `En cours` avec un commentaire obligatoire. | Validation → `Fermé`. Remise en cours sans commentaire rejetée. Seul l'auteur ou un `responsable` de son entreprise peut statuer. | BES-004 | `Task_Valider`, `Gw_Accepte` | validé |
-| EXG-010 | Un ticket interne se ferme sans validation client. | Depuis `Terminé`, un `owner` peut le passer `Fermé` directement. | BES-003 | `End_FermeInterne` | à valider |
+| EXG-010 | Un ticket interne se ferme sans validation client. | Depuis `Terminé`, un `owner`, `lead` ou `dev` du projet peut le passer `Fermé` directement. | BES-003 | `End_FermeInterne` | à valider |
 | EXG-011 | Un ticket est visible selon son auteur : créé par un contact, il l'est des contacts de la même entreprise et de l'équipe du projet ; créé par l'équipe, il est interne. Filtrage côté serveur. | Requête directe par identifiant d'un ticket interne ou d'une autre entreprise : réponse identique à « introuvable ». Vrai aussi pour commentaires et pièces jointes. | BES-005 | transverse | validé |
 | EXG-012 | Chaque transition de statut est journalisée : qui, quand, statut de départ, statut d'arrivée, commentaire. | Une entrée d'audit par transition, y compris la création. Le journal n'est pas modifiable depuis l'API. | BES-006 | transverse | validé |
 | EXG-013 | La visibilité d'un ticket est fixée à sa création et ne change plus. | Aucune action ne permet de rendre un ticket interne visible d'un client, ni l'inverse. | BES-005 | transverse | validé |
@@ -54,7 +54,7 @@ Périmètres : [PERIMETRES.md](../PERIMETRES.md). Processus : [premier-demarrage
 | EXG-029 | Tout compte valide un code reçu par e-mail à la connexion, sauf sur un appareil reconnu (7 jours, à valider). | Code redemandé sur un nouvel appareil, après changement de mot de passe ou d'e-mail, ou quand la dispense expire. Remplace le TOTP du §8.1. | BES-014 | à modéliser | à valider |
 | EXG-030 | Un compte est archivé, jamais supprimé. Ses sessions et jetons sont révoqués immédiatement. | L'historique reste consultable. Une requête avec un jeton d'un compte archivé est refusée. | BES-016 | transverse | validé |
 | EXG-031 | Désactiver une entreprise désactive tous ses contacts. | Après désactivation, aucun contact de l'entreprise ne peut se connecter ni utiliser une session ouverte. | BES-016 | transverse | validé |
-| EXG-032 | Les `owner` voient tous les projets. Les contacts ne voient que les projets où ils sont affectés. | Un contact ne voit pas un projet où il n'est pas affecté, ni par liste ni par accès direct. | BES-005 | transverse | à valider |
+| EXG-032 | Les `owner` voient tous les projets. Un `lead` ou `dev` ne voit que ses projets. Un contact ne voit que les projets où il est affecté. | Un projet non affecté n'apparaît ni en liste ni par accès direct. | BES-005 | transverse | validé |
 | EXG-033 | Un contact voit toutes les issues de son entreprise et l'identité des personnes qui y travaillent. | Il ne voit aucune issue d'une autre entreprise. | BES-001, BES-005 | transverse | validé |
 | EXG-034 | Un contact ne modifie pas une issue envoyée. Il peut la commenter à tout moment. Il peut la clore ou l'annuler tant qu'elle est `Nouveau`. Pas de réouverture après `Fermé`. | Clôture ou annulation après sortie de `Nouveau` : refusée. Modification : refusée. Réouverture : n'existe pas. | BES-001, BES-004 | `Boundary_Annulation` | validé |
 | EXG-035 | Seule l'équipe peut émettre des jetons d'accès. | Un compte client qui en demande un reçoit un refus. | BES-005 | transverse | validé |
@@ -62,12 +62,54 @@ Périmètres : [PERIMETRES.md](../PERIMETRES.md). Processus : [premier-demarrage
 | EXG-037 | Le front utilise la bibliothèque abui pour ses composants visuels. | Aucun composant de base (bouton, champ, modale, tableau) n'est redéfini dans le front quand abui le fournit. | BES-017 | transverse | validé |
 | EXG-038 | Un contact est `contact` ou `responsable`. Le `responsable` gère les issues des autres contacts de son entreprise mais n'invite personne. | Un `responsable` qui invite reçoit un refus. Un `contact` n'agit que sur ses propres issues. | BES-015 | transverse | validé |
 | EXG-039 | Ce que voit le client est toujours écrit par une personne identifiable, jamais par un compte générique. | Aucun commentaire visible d'un client n'a pour auteur un compte sans identité nommée. | BES-001, BES-005 | transverse | validé |
-| EXG-040 | Il y a deux `owner`, les fondateurs, avec plein droit. Pas de sous-rôles pour l'instant. | L'initialisation crée le premier `owner`, qui crée le second. Aucun `owner` n'est révocable par un autre rôle. | BES-010 | transverse | validé |
+| EXG-040 | Il y a deux `owner`, les fondateurs, avec plein droit. Les autres membres sont `lead` ou `dev`. Il n'y a pas d'`admin`. | L'initialisation crée le premier `owner`, qui crée le second. Aucun `owner` n'est révocable par un autre rôle. | BES-010 | transverse | validé |
 
 ## Décisions du 2026-11-30 intégrées au cycle de vie du ticket
 
 - **Annulation et clôture par le client** tant que l'issue est `Nouveau` : événement `Boundary_Annulation` sur le triage.
 - **Pas de réouverture après `Fermé`**. En revanche, un ticket `Terminé` peut être remis `En cours` par le client (flux `F_17`).
 - **Visibilité** fixée par l'auteur, sans bascule (EXG-011, EXG-013).
-- **Réponse au client** : par un `owner`, sous son identité.
+- **Réponse au client** : par un `owner` ou un `lead`, sous son identité (`dev` à confirmer).
 - **Cycle fixe** (question 1 d'origine tranchée) : les colonnes du tableau suivent les statuts du cycle.
+
+## Vues et échanges
+
+Spécifications §6, §8.4. Les vues sont réservées à l'équipe, sauf EXG-047.
+
+| ID | Exigence | Critère d'acceptation | Besoin | BPMN | Statut |
+|---|---|---|---|---|---|
+| EXG-041 | Kanban, liste et nœuds affichent les mêmes tickets avec les mêmes filtres. | Changer de vue ne change pas l'ensemble des tickets affichés. | BES-018 | transverse | validé |
+| EXG-042 | Dans le Kanban, les colonnes sont les statuts du cycle fixe. Déplacer une carte change son statut. | Une transition interdite (EXG-014) ramène la carte à sa place avec un message. Réordonner dans une colonne change l'ordre, pas le statut. | BES-018 | `cycle-de-vie-ticket.bpmn` | validé |
+| EXG-043 | Un projet peut avoir plusieurs tableaux (onglets), réordonnables par glisser-déposer. | L'ordre des onglets est conservé. Chaque tableau garde son filtre par défaut. | BES-018 | transverse | à valider |
+| EXG-044 | La liste est triable et groupable (statut, assigné, étiquette, jalon, nature), avec édition en ligne et actions de masse. | Une action de masse applique les mêmes contrôles de droits et de transitions que l'action unitaire, et chaque ticket modifié est journalisé. | BES-018 | transverse | validé |
+| EXG-045 | Les nœuds montrent la hiérarchie parent/enfant et les liens typés (`bloque`, `dépend_de`, `lié_à`, `duplique`). | Un ticket a un seul parent. Un reparentage qui créerait un cycle est refusé. | BES-018 | transverse | validé |
+| EXG-046 | Les filtres se combinent, se partagent par URL et s'enregistrent sous un nom. | Un filtre ne montre jamais un ticket que les droits interdisent. | BES-018 | transverse | validé |
+| EXG-047 | Le contact client dispose d'une vue en liste de ses issues, sans Kanban ni nœuds. | Il filtre par statut, auteur et texte. Il ne voit aucun ticket interne. | BES-001 | transverse | à valider |
+| EXG-048 | Tout commentaire est visible de toutes les personnes qui voient le ticket. Il n'existe pas de commentaire interne. | Aucun champ « interne » sur un commentaire. Un contact ne peut commenter qu'une issue de son entreprise. | BES-005 | transverse | validé |
+| EXG-049 | Une pièce jointe hérite de la visibilité de son ticket, est servie par URL signée à durée courte, et est analysée avant d'être disponible. | Lien expiré refusé. Fichier infecté bloqué. Types et taille maximale à fixer. | BES-019 | transverse | à valider |
+
+## Sécurité et sessions
+
+Spécifications §8.
+
+| ID | Exigence | Critère d'acceptation | Besoin | BPMN | Statut |
+|---|---|---|---|---|---|
+| EXG-050 | Les mots de passe font 12 caractères au moins, sont refusés s'ils figurent dans un corpus de mots de passe compromis, et sont stockés avec Argon2id. | Un mot de passe trop court ou compromis est refusé, y compris à l'activation d'un lien. Aucun mot de passe en clair en base ni dans les logs. | BES-021 | `invitation-client.bpmn` | validé |
+| EXG-051 | Le code reçu par e-mail est à usage unique, expire en 10 minutes et ne se tente qu'un nombre limité de fois. | Un code réutilisé, expiré ou après trop d'essais est refusé. | BES-014 | transverse | à valider |
+| EXG-052 | La session repose sur un cookie `HttpOnly`, `Secure`, `SameSite=Strict`, un jeton d'accès court et un jeton de rafraîchissement rotatif. | La réutilisation d'un jeton de rafraîchissement déjà consommé invalide toute la famille de sessions. | BES-021 | transverse | validé |
+| EXG-053 | La connexion et l'envoi de codes sont limités en débit, avec verrouillage progressif. | Après des échecs répétés, la connexion est ralentie, puis refusée un temps. Chaque verrouillage est journalisé. | BES-021 | transverse | validé |
+| EXG-054 | Chaque utilisateur voit ses sessions et ses appareils reconnus, et peut tout fermer. Un `owner` peut fermer celles d'un autre compte. | Après fermeture, la session est inutilisable à la requête suivante. | BES-021 | transverse | validé |
+| EXG-055 | Le journal d'audit est en ajout seul, non modifiable depuis l'application, et enregistre qui, quoi, quand, depuis quelle IP, par quel moyen (interface ou jeton). | Événements : connexion et échec, création, usage et révocation d'invitation, création et archivage de compte, changement de rôle ou d'affectation, création et révocation de jeton, archivage ou suppression d'un objet, transition de ticket. | BES-006 | transverse | validé |
+| EXG-056 | Les en-têtes de sécurité et la protection CSRF sont actifs sur toutes les requêtes à effet de bord. | CSP sans `unsafe-inline`, `X-Content-Type-Options`, `Referrer-Policy`. Requête sans jeton CSRF refusée. | BES-021 | transverse | validé |
+| EXG-057 | Les sauvegardes sont chiffrées et leur restauration est testée. | Une restauration complète est rejouée à intervalle fixé. | BES-021 | transverse | à valider |
+
+## API, jetons et agents
+
+Spécifications §9, §10.
+
+| ID | Exigence | Critère d'acceptation | Besoin | BPMN | Statut |
+|---|---|---|---|---|---|
+| EXG-058 | L'API est REST, versionnée (`/api/v1`) et décrite par une spécification OpenAPI qui fait foi. | Les clients du front et de la CLI sont générés depuis cette spécification. | BES-020 | transverse | validé |
+| EXG-059 | Un jeton d'accès est affiché une seule fois, stocké haché, porte des scopes, expire (maximum 1 an) et se révoque aussitôt. | Une fuite de la base ne livre aucun jeton utilisable. La date de dernière utilisation est visible. | BES-020 | transverse | validé |
+| EXG-060 | Les droits d'un jeton sont réévalués à chaque appel et ne dépassent jamais ceux de son propriétaire. | Un compte archivé ou rétrogradé voit ses jetons perdre leurs droits immédiatement. | BES-020, BES-005 | transverse | validé |
+| EXG-061 | Un agent IA dispose de son propre compte de service, créé par un `owner`, avec des scopes réduits. | Les actions de l'agent apparaissent au journal sous son identité. Le révoquer n'affecte aucune personne. | BES-020 | transverse | à valider |

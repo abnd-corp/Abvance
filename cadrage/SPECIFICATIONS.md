@@ -213,7 +213,7 @@ Les deux natures vivent dans le **même projet** et les **mêmes tableaux** : un
 
 ### 5.2 Règle de cloisonnement
 
-> **Révisé le 2026-11-30.** La visibilité n'est plus un drapeau modifiable : elle découle de l'auteur du ticket (contact client → visible de son entreprise et de l'équipe ; équipe → interne). Voir [PERIMETRES.md](PERIMETRES.md) §3. Le reste de cette section reste valable.
+> **Révisé le 2026-11-30.** La visibilité n'est plus un drapeau modifiable : elle découle de l'auteur du ticket (contact client → visible de son entreprise et de l'équipe ; équipe → interne). Voir [PERIMETRES.md](PERIMETRES.md) §3. Il n'y a plus de commentaire interne. Le reste de cette section reste valable.
 
 > Un compte client ne voit un ticket **que si** `visible_client = true` **et** que le ticket appartient à un projet de *son* client.
 

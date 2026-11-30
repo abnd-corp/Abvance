@@ -31,3 +31,12 @@ Périmètres détaillés : [PERIMETRES.md](../PERIMETRES.md).
 | BES-015 | Entreprise cliente | Que ses contacts n'aient pas tous les mêmes droits, et gérer ses propres contacts. | à valider |
 | BES-016 | Owner | Couper l'accès d'un salarié ou d'une entreprise sans perdre l'historique. | validé |
 | BES-017 | Équipe | Une interface visuellement cohérente entre les services d'Abnd (bibliothèque abui). | validé |
+
+## Vues, échanges, sécurité et automatisation
+
+| ID | Acteur | Besoin | Statut |
+|---|---|---|---|
+| BES-018 | Équipe | Regarder le même travail sous trois angles : colonnes d'avancement, liste de travail, structure arborescente. | validé |
+| BES-019 | Contact client, équipe | Joindre une capture ou un fichier à une issue pour mieux l'expliquer. | à valider |
+| BES-020 | Équipe | Automatiser des tâches et confier du travail à un agent IA sans partager de mot de passe. | validé |
+| BES-021 | Owner | Que les sessions soient sûres et qu'un accès volé ou perdu se coupe aussitôt. | validé |

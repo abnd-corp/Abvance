@@ -10,7 +10,7 @@ Légende : ✅ autorisé · ❌ interdit · ❓ à confirmer (voir [questions ou
 |---|---|---|
 | **Qui** | Les salariés d'Abnd, éditeur et utilisateur de l'app | Les personnes d'une entreprise cliente sous abonnement de maintenance |
 | **Naissance du compte** | Créé par un `owner`, qui envoie un lien d'activation | Invité par e-mail par un `owner`, qui s'inscrit via un lien temporaire |
-| **Rattachement** | À l'organisation | À **un seul** client, puis à plusieurs projets de ce client |
+| **Rattachement** | À l'organisation, puis aux projets où il est **affecté** (sauf les `owner`) | À **un seul** client, puis à plusieurs projets de ce client |
 | **Voit** | Uniquement les projets où il est affecté | Les tickets ouverts par les contacts de **son entreprise** |
 | **Connexion** | Mot de passe + code reçu par e-mail | Mot de passe + code reçu par e-mail |
 | **Jeton d'accès (CLI, agent)** | ✅ | ❌ |
@@ -19,16 +19,18 @@ Pas d'inscription publique. L'app est hébergée en intranet : le risque qu'une 
 
 ## 2. Les rôles
 
-Équipe de deux personnes : pas de sous-rôles pour l'instant. **Deux `owner`, plein droit.** Les sous-rôles viendront plus tard.
+Pas de compte `admin` : l'`owner` gère les comptes. Trois rôles d'équipe, plus le client.
 
-| Rôle | État | En pratique |
+| Rôle | Portée | En pratique |
 |---|---|---|
-| `owner` | **Actif** | Les deux fondateurs. Plein droit : comptes, clients, projets, tickets, journal d'audit. Agit sous son identité nommée. |
-| `client` | **Actif** | Contact d'une entreprise cliente, à deux niveaux : `contact` et `responsable` (§5). |
-| `admin` | Plus tard | Gestionnaire pur : comptes, clients, projets, audit. Aucun accès aux tickets, jamais visible du client. |
-| `lead`, `dev`, `observateur` | Plus tard | Sous-rôles de projet de la spec §3.2. |
+| `owner` | Organisation | Les deux fondateurs. Plein droit : comptes, clients, projets, affectations, tickets, journal d'audit, archivage. Voit tous les projets. |
+| `lead` | Projet | Responsable d'un projet : configure ses tableaux, travaille et répond au client. Ne voit que ses projets. |
+| `dev` | Projet | Réalise les tickets de ses projets. |
+| `client` | Projet, via un client | Contact d'une entreprise cliente, à deux niveaux : `contact` et `responsable` (§5). |
 
-> **Règle d'identité.** Tout ce que voit le client est écrit par une personne identifiable : un nom, pas « admin ». À respecter quand les sous-rôles arriveront : un `admin` n'écrira jamais côté client.
+L'`observateur` de la spec §3.2 n'est pas retenu pour l'instant.
+
+> **Règle d'identité.** Tout ce que voit le client est écrit par une personne identifiable : un nom, jamais un compte générique.
 
 ## 3. Visibilité d'un ticket
 
@@ -39,33 +41,33 @@ Pas d'inscription publique. L'app est hébergée en intranet : le risque qu'une 
 | Un contact client | Maintenance (issue) | Tous les contacts de son entreprise **et** toute l'équipe, sans distinction |
 | Un membre de l'équipe | Développement | L'équipe du projet seulement |
 
-Il n'y a donc plus de drapeau « visible client » à basculer : l'auteur décide. Cela remplace la règle de cloisonnement de [SPECIFICATIONS.md](SPECIFICATIONS.md) §5.2 et §4.2.
+Il n'y a donc plus de drapeau « visible client » à basculer : l'auteur décide. **Il n'y a pas non plus de commentaire interne** : tout commentaire est vu de tous ceux qui voient le ticket. Les échanges internes se font de vive voix. Cela remplace la règle de cloisonnement de [SPECIFICATIONS.md](SPECIFICATIONS.md) §5.2 et §4.2.
 
 ## 4. Matrice des droits
 
-| Action | owner | contact | responsable |
-|---|:--:|:--:|:--:|
-| Gérer l'organisation, les projets, les clients | ✅ | ❌ | ❌ |
-| Créer, désactiver, archiver un compte équipe | ✅ | ❌ | ❌ |
-| Inviter, révoquer, renvoyer une invitation client | ✅ | ❌ | ❌ |
-| Désactiver une entreprise cliente (et ses contacts) | ✅ | ❌ | ❌ |
-| Affecter un contact à un projet de son entreprise | ✅ | ❌ | ❌ |
-| Définir qui est `responsable` | ✅ | ❌ | ❌ |
-| Consulter le journal d'audit | ✅ | ❌ | ❌ |
-| Archiver / supprimer un ticket ou un commentaire | ✅ | ❌ | ❌ |
-| Configurer tableaux et colonnes | ✅ | ❌ | ❌ |
-| Voir tous les tickets, internes compris | ✅ | ❌ | ❌ |
-| Créer un ticket de développement (interne) | ✅ | ❌ | ❌ |
-| Déplacer un ticket dans le workflow | ✅ | ❌ | ❌ |
-| Commenter n'importe quel ticket | ✅ | ❌ | ❌ |
-| Créer une issue | ❌ | ✅ | ✅ |
-| Voir les issues de son entreprise | — | ✅ | ✅ |
-| Commenter une issue de son entreprise | — | ✅ | ✅ |
-| Modifier une issue envoyée | — | ❌ | ❌ |
-| Clore ou annuler une issue tant qu'elle est `Nouveau` | — | ✅ les siennes | ✅ toutes |
-| Remettre `En cours` une issue `Terminé` ou la valider | — | ✅ les siennes | ✅ toutes |
-| Rouvrir une issue `Fermé` | — | ❌ | ❌ |
-| Émettre un jeton d'accès | ✅ | ❌ | ❌ |
+| Action | owner | lead | dev | contact | responsable |
+|---|:--:|:--:|:--:|:--:|:--:|
+| Gérer organisation, projets, clients | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Créer, désactiver, archiver un compte équipe | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Inviter, révoquer, renvoyer une invitation | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Désactiver une entreprise cliente | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Affecter un membre ou un contact à un projet | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Définir qui est `responsable` | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Consulter le journal d'audit | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Archiver / supprimer un ticket ou un commentaire | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Configurer les tableaux d'un projet | ✅ | ✅ | ❌ | ❌ | ❌ |
+| Voir les tickets d'un projet | ✅ tous | ✅ affectés | ✅ affectés | — | — |
+| Créer un ticket de développement | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Déplacer un ticket dans le workflow | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Commenter un ticket interne | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Commenter une issue (c'est répondre au client) | ✅ | ✅ | ❓ | ✅ | ✅ |
+| Créer une issue | ❌ | ❌ | ❌ | ✅ | ✅ |
+| Voir les issues de son entreprise | — | — | — | ✅ | ✅ |
+| Modifier une issue envoyée | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Clore ou annuler une issue `Nouveau` | — | — | — | ✅ les siennes | ✅ toutes |
+| Valider ou remettre `En cours` une issue `Terminé` | — | — | — | ✅ les siennes | ✅ toutes |
+| Rouvrir une issue `Fermé` | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Émettre un jeton d'accès | ✅ | ✅ | ✅ | ❌ | ❌ |
 
 Un contact commente uniquement ce qu'il voit : les issues de son entreprise. Principes inchangés ([SPECIFICATIONS.md](SPECIFICATIONS.md) §7) : contrôle côté serveur à chaque requête, refus par défaut, un jeton n'accorde jamais plus que son propriétaire.
 
@@ -105,7 +107,7 @@ Processus : [premier-demarrage.bpmn](bpmn/premier-demarrage.bpmn). Remplace le s
 
 ### 6.2 Salarié d'Abnd
 
-Un `owner` crée le compte et choisit son rôle. Le salarié reçoit un **lien d'activation** et choisit lui-même son mot de passe : personne d'autre ne le connaît. Même mécanisme que l'invitation client (24 h, à usage unique, révocable, renvoyable).
+Un `owner` crée le compte, choisit son rôle et l'affecte à ses projets. Le salarié reçoit un **lien d'activation** et choisit lui-même son mot de passe : personne d'autre ne le connaît. Même mécanisme que l'invitation client (24 h, à usage unique, révocable, renvoyable).
 
 ### 6.3 Contact client
 
@@ -119,7 +121,7 @@ Processus : [invitation-client.bpmn](bpmn/invitation-client.bpmn).
 
 ### 6.4 Connexion et code par e-mail
 
-Après le mot de passe, un code est envoyé par e-mail. Il n'est **pas** demandé à chaque connexion, mais assez souvent pour contrôler l'identité. Proposition : un appareil reconnu est dispensé de code pendant 7 jours. Le code est redemandé sur un nouvel appareil, après un changement de mot de passe ou d'e-mail. ❓
+Après le mot de passe, un code est envoyé par e-mail. Il n'est **pas** demandé à chaque connexion, mais assez souvent pour contrôler l'identité. Pour cela, l'app **mémorise le navigateur** après une vérification réussie : pendant 7 jours (à valider), ce navigateur n'a plus à saisir de code. Le code est redemandé quand il expire, sur un nouveau navigateur, ou après un changement de mot de passe ou d'e-mail.
 
 ### 6.5 Fin de vie
 
@@ -130,14 +132,15 @@ Après le mot de passe, un code est envoyé par e-mail. Il n'est **pas** demand�
 ## 7. Décisions récentes et questions ouvertes
 
 **Décidé le 2026-11-30**
-- Deux `owner`, pas de sous-rôles pour l'instant.
-- Un ticket demandé hors de l'app (téléphone, e-mail) devient un ticket interne que le client ne voit pas.
+- Rôles d'équipe : `owner`, `lead`, `dev`. Pas d'`admin`, pas d'`observateur`.
+- Le premier compte créé à l'initialisation est un `owner` ; il crée le second.
+- Les `owner` voient tous les projets.
+- Pas de commentaire interne.
+- Un ticket demandé hors de l'app devient un ticket interne que le client ne voit pas.
 - Le cycle du ticket est **fixe** : `Nouveau`, `Qualifié`, `En cours`, `En revue`, `Terminé`, `Fermé`, plus `Refusé` et `Annulé`.
 - L'envoi des e-mails passe par un serveur SMTP déjà disponible, configuré par variables d'environnement.
 
 **Questions ouvertes**
-1. **Premier compte.** L'écran d'initialisation crée un compte `owner` (qui crée ensuite le second). Confirmé ?
-2. **Commentaires internes.** Les deux `owner` peuvent-ils s'écrire des notes invisibles du client sur une issue ? La spec le prévoit (drapeau `interne` sur un commentaire). Garder ?
-3. **Visibilité des projets.** Les deux `owner` voient tous les projets. L'affectation à un projet ne concerne que les contacts (et les futurs sous-rôles). Confirmé ?
-4. **Code par e-mail.** Un appareil reconnu est dispensé de code pendant 7 jours. Convient-il ?
-5. **abui.** Comment le front l'utilise-t-il : paquet npm privé, dépôt git, sous-module ? Quel est le nom du dépôt ?
+1. **Un `dev` peut-il commenter une issue ?** Sans commentaire interne, commenter une issue revient à écrire au client, sous son nom. Tu avais réservé la réponse au client à l'`owner` et au `lead`.
+2. **Appareil reconnu** (§6.4) : voir l'explication ci-dessous.
+3. **abui.** Nom du dépôt et mode d'intégration dans le front.
