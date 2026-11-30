@@ -6,12 +6,51 @@ ensemble une équipe de développement et ses clients sur les mêmes projets.
 📄 **[Spécifications](docs/SPECIFICATIONS.md)** — document vivant, à lire avant toute
 discussion technique.
 
+Cadrage : [besoins](docs/besoins/BESOINS.md) → [exigences](docs/exigences/EXIGENCES.md)
+→ [processus BPMN](docs/bpmn/README.md).
+
 ## Démarrage
+
+Prérequis : Docker et `make`. Rien d'autre — Node tourne dans le conteneur.
 
 ```bash
 git clone https://github.com/abnd-corp/abvance.git
 cd abvance
+make install    # construit les images
+make up         # démarre la stack
 ```
+
+Le front est alors sur <http://localhost:5173>.
+
+## Commandes
+
+`make` seul affiche la liste complète.
+
+```bash
+make up            # démarre
+make down          # arrête
+make logs          # suit les logs (make logs s=front pour un service)
+make ps            # état des conteneurs
+make shell         # shell dans le conteneur (make shell s=front)
+make open          # ouvre le front dans le navigateur
+make rebuild       # reconstruit les images sans cache
+make clean         # supprime conteneurs, volumes et images du projet
+```
+
+Dans VS Code, `Ctrl+Shift+P` → **Run Task** → *abvance : démarrer et ouvrir*
+lance la stack et affiche le front dans le navigateur intégré.
+
+## Organisation
+
+Un dossier = un service = un conteneur.
+
+```
+front/     interface web — Vue 3 + Vite      → conteneur `front`
+docs/      spécifications
+.perso/    espace de travail personnel, hors git
+```
+
+`back/` et `bdd/` viendront s'ajouter au même niveau.
 
 ## Workflow d'équipe
 

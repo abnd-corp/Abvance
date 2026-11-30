@@ -237,6 +237,8 @@ stateDiagram-v2
     Refuse --> [*]
 ```
 
+Version détaillée avec les acteurs : [cycle-de-vie-ticket.bpmn](bpmn/cycle-de-vie-ticket.bpmn). Besoins et exigences associés : [BESOINS.md](besoins/BESOINS.md), [EXIGENCES.md](exigences/EXIGENCES.md).
+
 **[À DÉCIDER]** Ce cycle est-il imposé par l'outil, ou bien entièrement défini par les colonnes que l'équipe crée ? Proposition : les colonnes sont libres, mais chacune se rattache à un type (`ouverte` / `en_cours` / `terminée`) pour que les statistiques et les filtres restent calculables.
 
 ---
