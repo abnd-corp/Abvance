@@ -204,6 +204,8 @@ erDiagram
 
 ### 5.1 Les deux natures
 
+> **Révisé le 2026-11-30.** Seule la nature *maintenance* vit dans abvance. Le travail de *développement* vit sur le forge git, qu'abvance affiche mais ne duplique pas. Voir [PERIMETRES.md](PERIMETRES.md) §3.
+
 | | Développement | Maintenance |
 |---|---|---|
 | **Créé par** | L'équipe | Le client (ou l'équipe pour son compte) |

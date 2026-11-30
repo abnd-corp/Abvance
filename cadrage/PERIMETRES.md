@@ -34,14 +34,16 @@ L'`observateur` de la spec §3.2 n'est pas retenu pour l'instant.
 
 ## 3. Visibilité d'un ticket
 
-**La visibilité est fixée par l'auteur à la création et ne change plus.**
+**Qui fait foi, selon le travail :**
 
-| Ticket créé par | Nature | Visible par |
+| Travail | Où il vit | Visible par |
 |---|---|---|
-| Un contact client | Maintenance (issue) | Tous les contacts de son entreprise **et** toute l'équipe, sans distinction |
-| Un membre de l'équipe | Développement | L'équipe du projet seulement |
+| Issue cliente (maintenance) | **abvance** | Tous les contacts de l'entreprise du client **et** toute l'équipe, sans distinction |
+| Travail de développement | **Le forge git (GitLab)** | L'équipe seulement. abvance affiche toutes les issues du forge d'un projet, jamais à un client |
 
-Il n'y a donc plus de drapeau « visible client » à basculer : l'auteur décide. **Il n'y a pas non plus de commentaire interne** : tout commentaire est vu de tous ceux qui voient le ticket. Les échanges internes se font de vive voix. Cela remplace la règle de cloisonnement de [SPECIFICATIONS.md](SPECIFICATIONS.md) §5.2 et §4.2.
+abvance ne stocke donc **que les issues clientes**. Il n'y a plus de ticket de « nature développement » dans abvance : c'est une issue du forge, créée, lue et modifiée par le connecteur.
+
+Il n'y a pas de drapeau « visible client » à basculer, ni de commentaire interne sur une issue cliente : tout commentaire est vu de tous ceux qui voient l'issue. Les échanges internes se font sur le forge ou de vive voix.
 
 ## 4. Matrice des droits
 
@@ -57,9 +59,8 @@ Il n'y a donc plus de drapeau « visible client » à basculer : l'auteur décid
 | Archiver / supprimer un ticket ou un commentaire | ✅ | ❌ | ❌ | ❌ | ❌ |
 | Configurer les tableaux d'un projet | ✅ | ✅ | ❌ | ❌ | ❌ |
 | Voir les tickets d'un projet | ✅ tous | ✅ affectés | ✅ affectés | — | — |
-| Créer un ticket de développement | ✅ | ✅ | ✅ | ❌ | ❌ |
-| Déplacer un ticket dans le workflow | ✅ | ✅ | ✅ | ❌ | ❌ |
-| Commenter un ticket interne | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Voir, créer, commenter, modifier les issues du forge, via abvance | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Déplacer une issue cliente dans le workflow | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Commenter une issue (c'est répondre au client) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Créer une issue | ❌ | ❌ | ❌ | ✅ | ✅ |
 | Voir les issues de son entreprise | — | — | — | ✅ | ✅ |
@@ -67,7 +68,6 @@ Il n'y a donc plus de drapeau « visible client » à basculer : l'auteur décid
 | Clore ou annuler une issue `Nouveau` | — | — | — | ✅ les siennes | ✅ toutes |
 | Valider ou remettre `En cours` une issue `Terminé` | — | — | — | ✅ les siennes | ✅ toutes |
 | Rouvrir une issue `Fermé` | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Créer l'issue de suivi sur le forge depuis une issue | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Configurer le connecteur du forge d'un projet | ✅ | ❌ | ❌ | ❌ | ❌ |
 | Émettre un jeton d'accès | ✅ | ✅ | ✅ | ❌ | ❌ |
 
@@ -138,7 +138,7 @@ Après le mot de passe, un code est envoyé par e-mail. Il n'est **pas** demand�
 - Le premier compte créé à l'initialisation est un `owner` ; il crée le second.
 - Les `owner` voient tous les projets.
 - Pas de commentaire interne.
-- Un ticket demandé hors de l'app devient un ticket interne que le client ne voit pas.
+- Une demande reçue hors de l'app devient une issue du forge, que le client ne voit pas.
 - Le cycle du ticket est **fixe** : `Nouveau`, `Qualifié`, `En cours`, `En revue`, `Terminé`, `Fermé`, plus `Refusé` et `Annulé`.
 - L'envoi des e-mails passe par un serveur SMTP déjà disponible, configuré par variables d'environnement.
 
@@ -153,7 +153,11 @@ Après le mot de passe, un code est envoyé par e-mail. Il n'est **pas** demand�
 
 - **abvance se place entre le forge et Abnd** : mise en forme et suivi. Il offre une interface graphique, une API et un serveur MCP pour les agents IA (EXG-078 à EXG-085).
 
+**Décidé à propos du forge**
+- **GitLab porte le développement** ; **abvance porte le côté client.** Les tickets de développement ne sont pas dupliqués dans abvance.
+- abvance affiche **toutes** les issues du forge d'un projet, à l'équipe seulement.
+- Un agent IA peut tout faire sur les tickets, sans validation humaine. Les actions d'administration restent exclues du MCP (EXG-080, à confirmer).
+
 **Questions ouvertes**
-1. **Tickets de développement dans abvance ?** L'équipe suit son travail interne sur son forge git (GitHub aujourd'hui ; GitLab si la solution est hébergée chez un client). abvance ne doit dépendre d'aucun forge en particulier. Ne gère-t-il alors **que les issues clientes**, chacune portant un lien libre vers l'issue du forge qui la traite ? Ou garde-t-il aussi des tickets de développement ? Cela change la nature « développement », la visibilité (§3) et les vues.
-2. **Fichiers.** Taille maximale et nombre par issue (à fixer).
-3. **abui.** Dépôt vide pour l'instant : on attend ses composants (boutons, champs, modales, tableaux) avant de les brancher. Comment sera-t-il publié (paquet npm sur GitHub Packages, dépôt git) ?
+1. **Fichiers.** Taille maximale et nombre par issue (à fixer).
+2. **abui.** Dépôt vide pour l'instant : on attend ses composants (boutons, champs, modales, tableaux) avant de les brancher. Comment sera-t-il publié (paquet npm sur GitHub Packages, dépôt git) ?
